@@ -1,30 +1,232 @@
-/* Calmpa: illustrative progress, based on report 9.2.2 and 11.1.3. */
 (() => {
-'use strict';
-const $ = id => document.getElementById(id);
-const menu = document.querySelector('.menu-button'), nav = $('mobile-nav');
-function closeMenu(){menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');nav.hidden=true;}
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.hidden=!open;});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
-const range=$('session-progress'),atDesk=$('at-desk'),away=$('take-break'),play=$('play-cycle'),petals=$('petals');
-const ns='http://www.w3.org/2000/svg',reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-let presence=true,progress=0,visual=0,animation=0,playing=false;
-function node(name,attrs){const el=document.createElementNS(ns,name);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el;}
-const arms=Array.from({length:8},(_,i)=>{const group=node('g',{}),arm=node('path',{fill:'url(#petal-surface)',stroke:'#73866a','stroke-width':'1.15','stroke-linejoin':'round'}),hinge=node('circle',{r:'2.6',fill:'#6b7f61'});group.append(arm,hinge);petals.append(group);return{i,group,arm,hinge};});
-function project(x,y,z){return[300+x*.94+y*.24,244+y*.4-x*.09-z];}
-function draw(value){const angle=(8+value*.7)*Math.PI/180;arms.sort((a,b)=>Math.sin(a.i*Math.PI/4)-Math.sin(b.i*Math.PI/4));arms.forEach(({i,group,arm,hinge})=>{const t=i*Math.PI/4,c=Math.cos(t),s=Math.sin(t),r=43,len=91,half=9;const points=[[r*c-half*s,r*s+half*c,0],[(r+len*Math.cos(angle))*c-half*s,(r+len*Math.cos(angle))*s+half*c,len*Math.sin(angle)],[(r+len*Math.cos(angle))*c+half*s,(r+len*Math.cos(angle))*s-half*c,len*Math.sin(angle)],[r*c+half*s,r*s-half*c,0]].map(p=>project(...p));arm.setAttribute('d',points.map((p,j)=>(j?'L':'M')+p.map(n=>n.toFixed(2)).join(' ')).join(' ')+' Z');const joint=project(r*c,r*s,0);hinge.setAttribute('cx',joint[0]);hinge.setAttribute('cy',joint[1]);petals.append(group);});visual=value;}
-function labels(){atDesk.classList.toggle('selected',presence);away.classList.toggle('selected',!presence);atDesk.setAttribute('aria-pressed',String(presence));away.setAttribute('aria-pressed',String(!presence));range.disabled=!presence;range.value=progress;$('presence-status').textContent=presence?'At the desk':'Taking a break';let title,description;if(!presence){title='Space to begin again.';description='Leaving the desk resets the sitting duration. The petals reopen, expressing a pause in the work rhythm.';}else if(progress<15){title='A fresh beginning.';description='At the start of a work session, the petals are open. Continued presence at the desk gradually closes them.';}else if(progress<75){title='Time becomes visible.';description='As desk presence continues, the petals gradually move inward. A physical change stays available at the edge of attention.';}else{title='A quiet invitation to pause.';description='The petals are closing as time at the desk accumulates. The person decides when to take a break; no alarm or pop-up is triggered.';}$('state-title').textContent=title;$('state-description').textContent=description;const stage=!presence?'Reset':progress<15?'Beginning':progress<75?'In progress':'Later in the session';$('progress-value').textContent=stage;range.setAttribute('aria-valuetext',!presence?'Session reset; petals reopening':stage+'; '+(progress<15?'petals open':progress<75?'petals gradually closing':'petals nearly closed'));$('device').setAttribute('aria-label','Illustrative Calmpa mechanism: '+(!presence?'petals reopening after a break':progress<15?'open petals at the start of the session':progress<75?'petals gradually closing':'nearly closed petals after continued desk presence'));}
-function stop(){cancelAnimationFrame(animation);animation=0;playing=false;play.innerHTML='<span aria-hidden="true">▶</span> Play the sequence';}
-function animateTo(target,duration){const start=performance.now(),initial=visual;if(reduce.matches){draw(target);return;}function tick(now){const t=Math.min(1,(now-start)/duration),e=t*t*(3-2*t);draw(initial+(target-initial)*e);if(t<1)animation=requestAnimationFrame(tick);}animation=requestAnimationFrame(tick);}
-atDesk.addEventListener('click',()=>{if(presence)return;stop();presence=true;progress=0;labels();animateTo(0,800);});
-away.addEventListener('click',()=>{if(!presence)return;stop();presence=false;progress=0;labels();animateTo(0,1900);});
-range.addEventListener('input',()=>{stop();presence=true;progress=Number(range.value);labels();draw(progress);});
-$('reset-sim').addEventListener('click',()=>{stop();presence=true;progress=0;labels();animateTo(0,900);});
-play.addEventListener('click',()=>{if(playing){stop();return;}stop();playing=true;presence=true;progress=0;labels();draw(0);play.innerHTML='<span aria-hidden="true">Ⅱ</span> Pause the sequence';const start=performance.now(),workDuration=12000,breakDuration=4500;function tick(now){const elapsed=now-start;if(elapsed<workDuration){presence=true;progress=Math.min(100,elapsed/workDuration*100);if(reduce.matches)progress=Math.floor(progress/25)*25;draw(progress);}else{presence=false;progress=0;const t=Math.min(1,(elapsed-workDuration)/breakDuration);draw(reduce.matches?0:100*(1-t*t*(3-2*t)));}labels();if(elapsed<workDuration+breakDuration)animation=requestAnimationFrame(tick);else stop();}animation=requestAnimationFrame(tick);});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();if(!presence)draw(0);else draw(progress);}});
-labels();draw(0);
-const dialog=document.querySelector('.lightbox');let returnFocus=null;
-document.querySelectorAll('[data-lightbox]').forEach(link=>link.addEventListener('click',e=>{if(typeof dialog.showModal!=='function')return;e.preventDefault();returnFocus=link;const img=dialog.querySelector('img');img.src=link.getAttribute('href');img.alt=link.querySelector('img').alt;dialog.querySelector('p').textContent=link.dataset.caption;dialog.showModal();}));
-dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>returnFocus?.focus({preventScroll:true}));
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const menu = document.querySelector('.mobile-menu');
+  const compact = matchMedia('(max-width: 56rem)');
+  document.addEventListener('keydown', event => {
+    if (menu.open && event.key === 'Escape') {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  menu.querySelector('nav').addEventListener('click', () => { menu.open = false; });
+  compact.addEventListener('change', () => { menu.open = false; });
+
+  const links = document.querySelectorAll('header a[href^="#"]:not(.brand)');
+  const sections = [...document.querySelectorAll('main > section')];
+  const header = document.querySelector('header');
+  function highlightSection() {
+    const line = header.offsetHeight + 60;
+    const last = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+    const current = last ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= line);
+    for (const link of links) {
+      if (link.hash === '#' + current?.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  document.addEventListener('scroll', highlightSection, { passive: true });
+  window.addEventListener('resize', highlightSection);
+  highlightSection();
+
+  const dialog = document.querySelector('.lightbox');
+  document.querySelectorAll('[data-lightbox]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const image = dialog.querySelector('img');
+      image.src = link.href;
+      image.alt = link.querySelector('img').alt;
+      dialog.querySelector('p').textContent = link.parentElement.querySelector('figcaption').innerText;
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+
+  // Illustrative projection of the eight hinges shown in report §§8.3 and 9.3.
+  // These angles and screen dimensions are drawing parameters, not servo settings.
+  function svg(parent, name, attrs) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    parent.append(el);
+    return el;
+  }
+  const arms = Array.from({ length: 8 }, (_, index) => {
+    const angle = (index + .45) * Math.PI / 4;
+    return { x: Math.cos(angle), y: Math.sin(angle) };
+  }).sort((a, b) => a.y - b.y);
+  for (const arm of arms) {
+    const group = svg(byId('petals'), 'g', { 'stroke-linejoin': 'round' });
+    arm.link = svg(group, 'path', { stroke: '#63737b', 'stroke-width': 5, fill: 'none' });
+    arm.edge = svg(group, 'path', { fill: '#8a9eab', stroke: '#506071' });
+    arm.face = svg(group, 'path', { fill: 'url(#arm)', stroke: '#8a9eab' });
+    arm.hinge = svg(group, 'circle', { r: 4, fill: '#475661', stroke: '#f4f6fa', 'stroke-width': 2 });
+    arm.pin = svg(group, 'circle', { r: 2, fill: '#64757e' });
+  }
+
+  let closure = 0;
+  function draw(progress) {
+    closure = progress;
+    const tilt = (7 + progress * 65) * Math.PI / 180;
+    for (const { x, y, edge, face, link, hinge, pin } of arms) {
+      function project(length, width = 0) {
+        const radius = 59 + length * Math.cos(tilt);
+        return [
+          (260 + radius * x - width * y).toFixed(2),
+          (157 + .4 * (radius * y + width * x) - length * Math.sin(tilt)).toFixed(2)
+        ];
+      }
+      const outline = [project(0, -8), project(23, -8), project(29, -11), project(100, -11),
+        project(105, -7), project(105, 7), project(100, 11), project(29, 11), project(23, 8), project(0, 8)];
+      const shape = 'M' + outline.join('L') + 'Z';
+      face.setAttribute('d', shape);
+      edge.setAttribute('d', shape);
+      edge.setAttribute('transform', 'translate(0 4)');
+      link.setAttribute('d', 'M' + [260 + 48 * x, 163 + 19 * y] + 'L' + project(24));
+      for (const [part, length] of [[hinge, 0], [pin, 24]]) {
+        const [cx, cy] = project(length);
+        part.setAttribute('cx', cx);
+        part.setAttribute('cy', cy);
+      }
+    }
+  }
+
+  const range = byId('session-progress');
+  const desk = byId('at-desk');
+  const away = byId('take-break');
+  const play = byId('play-cycle');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let present = true;
+  let lastState = '';
+  function render(value) {
+    const amount = Math.max(0, Math.min(1, value));
+    draw(amount);
+    range.value = present ? Math.round(amount * 100) : 0;
+    const position = amount === 0 ? 'Open' : amount === 1 ? 'Closed'
+      : amount >= .45 && amount <= .55 ? 'Half-open' : amount < .5 ? 'Partly open' : 'Nearly closed';
+    const duration = !present ? 'Reset' : amount === 0 ? 'Start' : amount === 1 ? 'End'
+      : amount < .45 ? 'Early' : amount <= .55 ? 'Midpoint' : 'Later';
+    const returning = !present && amount > 0;
+    const state = duration + position;
+    if (lastState === state) return;
+    lastState = state;
+    desk.setAttribute('aria-pressed', String(present));
+    away.setAttribute('aria-pressed', String(!present));
+    range.disabled = !present;
+    range.setAttribute('aria-valuetext', duration + ', petals ' + position.toLowerCase());
+    byId('device').setAttribute('aria-label', 'Simulated petal position, ' + position.toLowerCase());
+    byId('signal').style.opacity = present ? 1 : 0;
+    byId('presence-status').classList.toggle('away', !present);
+    byId('presence-status').textContent = present ? 'At the desk' : 'Away';
+    byId('progress-value').textContent = duration;
+    byId('flow-sensor').textContent = present ? 'Detected' : 'Away';
+    byId('flow-time').textContent = duration;
+    byId('flow-command').textContent = !present ? 'Reset session' : amount === 0 ? 'Start session'
+      : amount === 1 ? 'Hold position' : 'Update target';
+    byId('flow-servo').textContent = returning ? 'Reverse' : amount === 0 ? 'Hold open'
+      : amount === 1 ? 'Hold closed' : 'Drive inward';
+    byId('flow-motion').textContent = returning ? 'Reopening' : position;
+
+    const [title, description] = !present
+      ? returning
+        ? ['Petals reopening', 'Arduino clears the timer and reverses the servos.']
+        : ['Session reset', 'The petals are open. Choose At the Desk to start again.']
+      : amount === 0
+        ? ['Petals open', 'The sensor detects someone at the desk. Arduino starts the timer.']
+        : amount === 1
+          ? ['Petals closed', 'The servos hold the arms upright until you step away.']
+          : ['Petals closing', 'Arduino adjusts the servos over time. The linked arms fold inward.'];
+    if (byId('state-title').textContent !== title) {
+      byId('state-title').textContent = title;
+      byId('state-description').textContent = description;
+    }
+  }
+
+  // Playback compresses a session into seconds. The report specifies sequence only.
+  const closeMs = 10000, holdMs = 1500, reopenMs = 2500;
+  let frame = 0;
+  let elapsed = 0;
+  let playing = false;
+  let paused = false;
+
+  function stop(pause = false) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    playing = false;
+    paused = pause;
+    byId('play-label').textContent = pause ? 'Resume' : 'Play';
+    byId('play-icon').textContent = '▶';
+  }
+
+  function setPresence(atDesk) {
+    stop();
+    elapsed = 0;
+    present = atDesk;
+    const initial = closure;
+    if (initial === 0 || reduced.matches || atDesk) {
+      render(0);
+      return;
+    }
+    const start = performance.now();
+    function release(now) {
+      const t = Math.max(0, Math.min(1, (now - start) / 1250));
+      render(initial * (1 - t * t * (3 - 2 * t)));
+      frame = t < 1 ? requestAnimationFrame(release) : 0;
+    }
+    release(start);
+  }
+
+  play.addEventListener('click', () => {
+    if (playing) {
+      stop(true);
+      return;
+    }
+    if (!paused) elapsed = present ? closure * closeMs : 0;
+    stop();
+    playing = true;
+    byId('play-label').textContent = 'Pause';
+    byId('play-icon').textContent = 'Ⅱ';
+    const start = performance.now() - elapsed;
+    function tick(now) {
+      elapsed = Math.max(0, now - start);
+      present = elapsed < closeMs + holdMs;
+      if (present) {
+        const value = Math.min(1, elapsed / closeMs);
+        render(reduced.matches ? Math.floor(value * 4) / 4 : value);
+      } else {
+        const t = Math.min(1, (elapsed - closeMs - holdMs) / reopenMs);
+        render(reduced.matches ? 0 : 1 - t * t * (3 - 2 * t));
+        if (t === 1 || reduced.matches) {
+          stop();
+          return;
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    tick(start + elapsed);
+  });
+  desk.addEventListener('click', () => { if (!present) setPresence(true); });
+  away.addEventListener('click', () => { if (present) setPresence(false); });
+  byId('reset-sim').addEventListener('click', () => setPresence(true));
+  range.addEventListener('input', () => {
+    stop();
+    render(Number(range.value) / 100);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    if (playing) stop(true);
+    else if (frame) {
+      stop();
+      render(0);
+    }
+  });
+  render(0);
 })();

@@ -1,1 +1,91 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#23543f"><meta name="robots" content="noindex"><title>Calmpa — Sources & project notes</title><link rel="stylesheet" href="../styles.css"><link rel="icon" href="../assets/favicon.svg"></head><body><main class="notes-page"><a href="../index.html">← Back to Calmpa</a><p class="eyebrow" style="margin-top:45px">PROJECT DOCUMENTATION</p><h1>Sources, scope<br>& image credits.</h1><p>This case study is a portfolio adaptation of Boyang Wan's individual 2026 final-year project at SUSTech, supervised by Li Xueliang. The final report is the primary factual source; the exhibition poster supplements it.</p><h2>Evidence behind the story</h2><table><thead><tr><th>Website content</th><th>Source in supplied material</th><th>Scope</th></tr></thead><tbody><tr><td>Problem, intended users and design goals</td><td>Report §§1–6</td><td>Literature synthesis, case studies and design personas. No documented interview sample.</td></tr><tr><td>Visual identity and design decisions</td><td>Report §§7–8</td><td>Deep green #23543F; radial petal motion, cubic housing and integrated front sensing.</td></tr><tr><td>Hardware and interaction loop</td><td>Report §§9.1–9.3, 11.1.3; poster sheet 2</td><td>Ultrasonic sensing, Arduino, servos, breadboard; continued desk presence closes petals and leaving resets the session.</td></tr><tr><td>Evaluation and limitations</td><td>Report §§10.1–10.3</td><td>Preliminary qualitative functional observations, not a formal user study or long-term health evaluation.</td></tr><tr><td>Refined product vision</td><td>Poster sheet 3</td><td>Explicitly distinguished from the built prototype in the original poster and on this website.</td></tr><tr><td>Authorship</td><td>Report title, individual-work declaration and project acknowledgements; poster credit</td><td>Individual project under supervision. No separate project team or component-level assistance credits are specified.</td></tr></tbody></table><h2>Images</h2><p>All project images are extracted from the supplied PDFs. No new photorealistic product images were generated. Cropping, resizing, WebP conversion and the arrangement of existing images are used for web presentation.</p><ul><li><strong>Hero:</strong> actual prototype photograph, report §9.1 (PDF page 29).</li><li><strong>Form exploration:</strong> two original sketch strips from report §8.2 (PDF page 26), arranged together on a white canvas.</li><li><strong>Structure:</strong> original structural drawing, report §8.3 (PDF page 27). Component descriptions accompany it on the website.</li><li><strong>Assembly and illuminated prototype:</strong> actual making photographs, report §9.3 (PDF page 31).</li><li><strong>Open, intermediate and closed states:</strong> original photographs in the order shown in report §10.2 (PDF page 33).</li><li><strong>Refined product vision:</strong> original image from poster sheet 3. This is a future product visualisation, not evidence of a built finished product.</li><li><strong>Web simulation:</strong> a new explanatory SVG schematic. Its geometry is illustrative and it is not a dimensional model or engineering drawing.</li></ul><h2>Simulation boundaries</h2><p>The simulation follows the documented direction of movement: petals close gradually while desk presence continues, then reopen and reset when the person leaves. Its progress control is unitless, and the play sequence is accelerated for explanation. Timing, motion geometry and interpolation are illustrative; the report does not supply firmware, calibrated servo angles, distance thresholds or a prescribed break duration.</p><p>Illumination is visible in the making photographs and described in the poster. The materials do not define a consistent colour-to-state mapping or a complete light-control specification. The simulation therefore explains petal motion only.</p><h2>Interpretation and authorship</h2><p>Desk proximity is used as a proxy for presence, not a direct measurement of sitting posture, fatigue, emotion or health. Claims about reduction in sitting time, productivity gains, medical benefit or validated long-term behaviour change are not made. The numerical claims printed on poster sheet 1 are not reproduced as project findings.</p><p>The contribution list summarises the work documented within an individual thesis. It does not assert that every electronic component, mechanical part or line of firmware was developed without assistance. More granular assistance credits can be added when confirmed by the author.</p><h2>Full original documents</h2><p>The project introduction links to the unmodified <a href="calmpa-full-report.pdf" target="_blank" rel="noopener noreferrer">full report (42 pages)</a> and <a href="calmpa-poster-final.pdf" target="_blank" rel="noopener noreferrer">final poster (3 sheets)</a>. These are byte-for-byte copies of the supplied files, including their original administrative pages and credits. The report filename supplied by the author is 12211730万博扬FYP Report.pdf; the poster is 海报终版.pdf. The report is the sole supplied report version; the poster is explicitly labelled final.</p><h2>Selected original documents</h2><p><a href="calmpa-technical-excerpt.pdf" target="_blank" rel="noopener">Design and prototype excerpt (PDF)</a> preserves original report PDF pages 25–34, printed pp. 20–29. <a href="calmpa-exhibition-sheet.pdf" target="_blank" rel="noopener">Exhibition sheet (PDF)</a> preserves poster sheet 3. These shorter excerpts omit administrative pages, student identifiers, signatures and personal acknowledgements. They retain the original authors' wording and images, including any original typographical errors.</p><p>Image ownership and any component-level assistance credits remain subject to confirmation by the project author before public distribution.</p><p style="margin:45px 0"><a href="../index.html#resources">← Return to project materials</a></p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1016">
+  <meta name="robots" content="noindex">
+  <title>Calmpa — Sources &amp; project notes</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../assets/favicon.svg">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html" aria-label="Calmpa, project home"><img src="../assets/favicon.svg" alt="" width="28" height="36">Calmpa</a>
+    <a class="nav-link to-project" href="../index.html#resources">Project materials</a>
+    <a class="nav-link portfolio" href="https://bruce666-ppp.github.io/Wan/"><span aria-hidden="true">←</span> Back to Portfolio</a>
+  </div>
+</header>
+<main class="shell notes" id="main">
+  <a class="text-link" href="../index.html">← Back to Calmpa</a>
+  <h1>Project Notes</h1>
+  <p class="lead">I developed Calmpa as my individual Industrial Design final-year project at SUSTech in 2026, under the supervision of Li Xueliang.</p>
+
+  <section>
+    <h2>Prototype evidence</h2>
+    <p>The <a href="calmpa-full-report.pdf" target="_blank" rel="noopener noreferrer">FYP report</a> is the primary record of my work. The page numbers below follow the PDF viewer.</p>
+    <dl class="note-list">
+      <div><dt>Structure and electronics · pp. 27–31</dt>
+        <dd>§§8.3 and 9.1–9.3 cover the layered housing, front ultrasonic sensor, Arduino board, breadboard and servo drive. The assembly photograph on p. 31 shows the UNO marking and eight hinge positions around the light ring.</dd></div>
+      <div><dt>Three speed settings · p. 30</dt>
+        <dd>I adjusted servo angle, speed and arm position. The fast movement felt abrupt, medium remained noticeable and slow gave the gentlest cue. I used the slow pace for the prototype.</dd></div>
+      <div><dt>Three functional tests · pp. 32–33</dt>
+        <dd>§§10.1–10.2 document sensor response, petal movement and motion quality. The photographs show open, half-open and closed positions. These are three views along a movement, separate from the three speeds.</dd></div>
+      <div><dt>Four evaluation criteria · p. 34</dt>
+        <dd>§10.3 records basic function achieved for desk presence detection, achieved for petal movement and partially achieved for both calm feedback and office integration. <a href="../index.html#reflection">Evaluation &amp; Limitations</a> covers the scope of these observations.</dd></div>
+      <div><dt>Design and exhibition · pp. 35–38 and poster sheet 3</dt>
+        <dd>The interaction scenario, storyboard, prototype photographs and refined product rendering explain the intended desk experience. The report title page, declaration and poster identify the author and supervisor.</dd></div>
+    </dl>
+  </section>
+
+  <section id="poster">
+    <h2>Research context</h2>
+    <h3>Reading the chart on poster sheet 1</h3>
+    <p>The chart tracks neck, low back and hip/thigh/buttock discomfort at 0, 30, 60, 90 and 120 minutes. Its vertical axis shows 0 to 35 in steps of 5 on a 100-point rating scale. The literature review on report p. 8 links the plot to <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6122014/">Baker et al. (2018)</a>.</p>
+    <p>I used the group means in the paper’s Table 1 for the <a href="../index.html#question">research table</a>. For example, mean low back discomfort went from 4.8 to 16.3 out of 100 during two hours of computer work. All 20 participants belonged to that laboratory study.</p>
+    <p>The second figure on p. 8 reproduces <a href="https://pubmed.ncbi.nlm.nih.gov/29477320/">James et al. (2018)</a>. The total staff bars for reported discomfort in the previous year show neck 59%, shoulder 53%, wrist 30%, upper back 33% and lower back 47%. The abstract lists 60% for the neck. Its 80% refers to staff reporting any musculoskeletal discomfort.</p>
+
+    <h3>Four background figures on the poster</h3>
+    <p>The “User Insight” panel on <a href="calmpa-poster-final.pdf" target="_blank" rel="noopener noreferrer">sheet 1</a> lists four percentages without individual citations. The report does not establish their sources. This transcription preserves the original claims separately from the published studies and my prototype results.</p>
+    <dl class="note-list claims">
+      <div><dt>65%</dt><dd>Share of office workers said to sit for more than 6 hours a day. The survey population and source are unspecified.</dd></div>
+      <div><dt>80%</dt><dd>Share of working time reportedly spent sitting. The poster gives no measurement method. This percentage has a different meaning from the staff survey above.</dd></div>
+      <div><dt>40%</dt><dd>The poster associates more than 8 hours of sitting with this increase in mortality risk. I could not verify this threshold. For comparison, <a href="https://pubmed.ncbi.nlm.nih.gov/22450936/">van der Ploeg et al. (2012)</a> reported adjusted hazard ratios of 1.15 for 8 to under 11 hours and 1.40 for 11 or more hours per day, relative to under 4 hours. That study uses different exposure groups.</dd></div>
+      <div><dt>70%</dt><dd>Share of users said to ignore or delay digital reminders. The panel identifies neither a study nor a sample.</dd></div>
+    </dl>
+    <p class="caption">The numbered items ①–③ identify design principles. The two personas in report §6.2 are design tools.</p>
+  </section>
+
+  <section id="simulation">
+    <h2>Simulation and control logic</h2>
+    <p>Report §§9.2.2 and 11.1.3 and poster sheet 2 describe the loop. Continued presence accumulates time and the petals gradually close. Leaving clears that duration and reopens the petals.</p>
+    <p>Section 2.3.1 introduces a conceptual model, <strong>R = αT + β(1 − V)</strong>. It relates reminder intensity to sitting duration and movement variation using adjustable weights. The implementation chapter describes the presence loop without specifying firmware weights, sensing thresholds, calibrated servo angles or break intervals.</p>
+    <p>The <a href="../index.html#experience">web simulation</a> runs locally in the browser using a unitless slider, accelerated playback and illustrative geometry. It has no hardware connection. The assembly photos show illumination, but the report gives no reproducible colour sequence.</p>
+  </section>
+
+  <section>
+    <h2>Image credits</h2>
+    <p>The photographs, sketches and render come from the original project documents. The browser schematic illustrates the mechanism.</p>
+    <ul>
+      <li>Report p. 26 contains the two sketch strips shown together in the form study. Page 27 provides the structural drawing.</li>
+      <li>Report p. 29 shows the physical prototype. Page 31 documents wiring and illumination. Page 33 shows the three motion states in sequence.</li>
+      <li>Poster sheet 3 supplies the product vision rendering. Report §7.1 supplies the four-petal motif and original green <code>#23543F</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Originals and excerpts</h2>
+    <p>The full documents retain their original pages and credits. The technical excerpt covers PDF pages 25–34 of the report. The exhibition sheet reproduces the third poster sheet.</p>
+    <ul class="downloads">
+      <li><a href="calmpa-full-report.pdf" target="_blank" rel="noopener noreferrer">Full FYP report<span>PDF · 42 pages</span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="calmpa-poster-final.pdf" target="_blank" rel="noopener noreferrer">Final exhibition poster<span>PDF · 3 sheets</span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="calmpa-technical-excerpt.pdf" target="_blank" rel="noopener noreferrer">Technical report excerpt<span>PDF · Report pp. 20–29</span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="calmpa-exhibition-sheet.pdf" target="_blank" rel="noopener noreferrer">Prototype &amp; product vision<span>PDF · Poster sheet 3</span><span aria-hidden="true">↗</span></a></li>
+    </ul>
+    <a class="text-link" href="../index.html#resources">← Return to project materials</a>
+  </section>
+</main>
+</body>
+</html>
